@@ -1,0 +1,7 @@
+function getService(name) {
+    // No more localhost:5005! Nginx handles it now.
+    fetch('/api/welcome/' + name) 
+        .then(res => res.text())
+        .then(data => document.getElementById('service-msg').innerText = data)
+        .catch(err => alert("Backend still unreachable via Nginx"));
+}
